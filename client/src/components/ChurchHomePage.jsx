@@ -200,7 +200,7 @@ const ChurchHomePage = ({ navLinks }) => {
               Annonces paroissiales
             </p>
 
-            {/* Avis - horaire estival */}
+            {/* Horaire des messes de Noël et du Jour de l'An */}
             <div style={{
               border: '1px solid rgba(160,120,64,0.15)',
               borderRadius: '4px',
@@ -209,17 +209,20 @@ const ChurchHomePage = ({ navLinks }) => {
               boxShadow: '0 4px 20px rgba(80,40,10,0.04)',
             }}>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#3a2010', marginBottom: '1.5rem', lineHeight: 1.4, textAlign: 'center' }}>
-                Veuillez prendre note
+                Horaire des messes de Noël et du Jour de l’An
               </h3>
 
-              <div style={{ background: 'rgba(200,160,74,0.06)', padding: '1.1rem 1.4rem', borderRadius: '4px', borderLeft: '4px solid #c8a04a', fontSize: '0.9rem', lineHeight: 1.8, color: '#5a3d24', marginBottom: '1rem' }}>
-                <strong style={{ color: '#3a2010' }}>Durant la période estivale : </strong>
-                tout le mois de juillet, jusqu'à la mi-août
-              </div>
-
-              <p style={{ color: '#4a3520', fontSize: '1rem', textAlign: 'center', lineHeight: 1.8 }}>
-                Il n'y a pas de messe à 9 h 00 du mardi au vendredi.
-              </p>
+              {[
+                { date: 'Mercredi 24 décembre 2026', lines: ['19 h et 21 h : messes de la veille de Noël', 'Avec crèche vivante à celle de 19 h'] },
+                { date: 'Jeudi 25 décembre 2026', lines: ['11 h : messe du jour de Noël'] },
+                { date: 'Mercredi 31 décembre 2026', lines: ['20 h : messe de la veille du Jour de l’An'] },
+                { date: 'Jeudi 1er janvier 2027', lines: ['11 h : messe du Jour de l’An'] },
+              ].map(({ date, lines }) => (
+                <div key={date} style={{ background: 'rgba(200,160,74,0.06)', padding: '1.1rem 1.4rem', borderRadius: '4px', borderLeft: '4px solid #c8a04a', fontSize: '0.95rem', lineHeight: 1.8, color: '#5a3d24', marginBottom: '1rem' }}>
+                  <strong style={{ color: '#3a2010' }}>{date}</strong>
+                  {lines.map((l) => (<div key={l}>{l}</div>))}
+                </div>
+              ))}
             </div>
 
           </div>
